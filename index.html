@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Circle Calculator</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background-color: #007bff;
+      color: white;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Circle Calculator</h1>
+
+    <input type="number" id="radius" placeholder="Enter radius">
+
+    <br>
+
+    <button onclick="calcCircumference()">Calculate Circumference</button>
+
+    <button onclick="calcArea()">Calculate Area</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calcCircumference() {
+      let radius = document.getElementById("radius").value;
+
+      let circumference = 2 * Math.PI * radius;
+
+      document.getElementById("result").innerHTML =
+        "The circumference is " + circumference.toFixed(2);
+    }
+
+    function calcArea() {
+      let radius = document.getElementById("radius").value;
+
+      let area = Math.PI * radius * radius;
+
+      document.getElementById("result").innerHTML =
+        "The area is " + area.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>
